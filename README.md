@@ -1,29 +1,43 @@
 # Dopo la Tempesta — versione online
 
-Questa repository contiene **solo il gioco pubblicato**, con i file separati:
+Questa è la versione **giocabile online** di Dopo la Tempesta, servita da GitHub Pages:
+<https://luponerd.github.io/dopolatempesta/>
 
-| File | Contenuto |
-|---|---|
-| `index.html` | struttura della pagina: canvas, HUD, pulsanti touch, intro, messaggi |
-| `style.css` | tutti gli stili |
-| `game.js` | logica di gioco |
-| `music/` | audio e immagini (mp3, jpg, png, webp) |
+## Cos'è questo repository
 
-Non è la copia di sviluppo: quella tiene anche `DOCS/`, `tools/`, `versions/` e i
-salvataggi di lavoro. Qui arrivano solo i file necessari a giocare, così la pagina resta
-leggera e ogni pezzo si può leggere o correggere da solo.
+È **solo il pacchetto pubblicato**, non la copia di sviluppo: qui non ci sono i documenti,
+gli strumenti, le versioni archiviate né la storia delle modifiche. Il repository di
+sviluppo vive altrove e contiene tutto il resto.
 
-## Pubblicazione di un aggiornamento
+## Cosa contiene
 
-Dalla copia di sviluppo, cartella `dopo_la_tempesta/`:
+```text
+index.html                     # la pagina: canvas, HUD, pulsanti, intro
+style.css                      # tutti gli stili
+game.js                        # logica di gioco
+finale.html                    # il finale, aperto in un iframe da game.js
+battaglia-prototipo-v196.html  # la battaglia campale, aperta in un iframe
+music/                         # audio e immagini (voci comprese)
+```
 
-1. `dopo-la-tempesta.html` → caricato come `index.html`;
-2. `style.css` e `game.js` → caricati così come sono;
-3. eventuali asset nuovi → caricati in `music/`.
+## Come si aggiorna
 
-GitHub Pages ripubblica da solo in circa un minuto: il sito è
-<https://luponerd.github.io/dopolatempesta/>.
+Non si modifica niente da qui. I file sono copie **byte per byte** dei sorgenti di
+sviluppo, e si pubblicano con lo strumento del repository di sviluppo:
 
-Per una versione "tutto in un file" da portare offline si usa
-`tools/build_single.py` nella copia di sviluppo: non va caricata qui, perché
-duplicherebbe lo stesso codice.
+```bash
+python3 tools/pubblica.py               # cosa cambierebbe online (sola lettura)
+python3 tools/pubblica.py --browser     # pubblica dal browser (senza credenziali)
+python3 tools/pubblica.py --verifica    # controlla i file serviti da Pages
+```
+
+`index.html` è la pagina di sviluppo `dopo-la-tempesta.html`: cambia solo il nome, perché
+GitHub Pages serve `index.html` sulla radice.
+
+Se un file qui dentro non serve più, viene tolto: questo repository è uno specchio del
+pacchetto, non un archivio.
+
+## Salvataggi
+
+Il gioco salva nel `localStorage` del browser. Nessun dato lascia il computer: non ci sono
+account, server né tracciamenti.
